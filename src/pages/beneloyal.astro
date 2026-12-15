@@ -189,8 +189,8 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
     <div class="hero-text">
       <p class="crumb fade"><a href="/work/">Work</a> / BeneLoyal</p>
       <span class="pill fade">Health insurance industry · Case study</span>
-      <h1 id="h1">50+ health insurance agencies, <em>one system.</em></h1>
-      <p class="sub fade" style="transition-delay:.7s">BeneLoyal is a health benefits business with a network of agencies. I built the GoHighLevel system they all run on, the AI agents that answer calls and book appointments, and an assistant that tells members whether their drug is covered on their own plan.</p>
+      <h1 id="h1">One GoHighLevel system across <em>50+ agency accounts.</em></h1>
+      <p class="sub fade" style="transition-delay:.7s">BeneLoyal is a health benefits business with a network of agencies. I built the GoHighLevel setup used across that network, including AI agents for calls and appointment booking and a formulary assistant that checks medication coverage against a member’s specific plan.</p>
       <div class="meta fade" style="transition-delay:.9s">
         <div><span>Client</span><b>BeneLoyal</b></div>
         <div><span>Industry</span><b>Health insurance &amp; benefits</b></div>
@@ -206,7 +206,7 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
   <div class="wrap"><div class="grid reveal" id="nums">
     <div><b data-n="3">0</b><span>master accounts, turned into snapshots</span></div>
     <div><b data-n="50" data-s="+">0</b><span>agency sub-accounts, each with its own dashboard</span></div>
-    <div><b data-n="2.4" data-d="1" data-s="M+">0</b><span>formulary rows organised in Supabase</span></div>
+    <div><b data-n="2.4" data-d="1" data-s="M+">0</b><span>formulary rows organized in Supabase</span></div>
     <div><b data-n="20">0</b><span>states of plan data covered</span></div>
     <div><b data-n="24" data-s="/7">0</b><span>calls answered and bookings made by AI</span></div>
   </div></div>
@@ -214,13 +214,13 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
 
 <section class="sec" id="challenge">
   <div class="wrap split">
-    <div class="l reveal"><p class="kick">The challenge</p><h2>The same system, fifty times over</h2></div>
+    <div class="l reveal"><p class="kick">The challenge</p><h2>One consistent setup across the agency network</h2></div>
     <div class="r reveal">
-      <p class="big">Every agency in the network needed the same pipelines, calendars, automations and reporting. Members needed quick answers, including after hours. And the question they ask most, “is my medication covered?”, depends on their exact plan.</p>
+      <p class="big">Every agency in the network needed consistent pipelines, calendars, automations and reporting. Members also needed access to information after hours. Medication coverage depends on the member’s specific plan, so a general answer may not reflect their benefits.</p>
       <div class="needs">
         <div><i>Scale</i><p>Building 50+ accounts one by one would be slow, and they would drift apart over time.</p></div>
         <div><i>Availability</i><p>Calls and booking requests come in outside office hours and still need answering.</p></div>
-        <div><i>Accuracy</i><p>Drug coverage changes from plan to plan, so a general answer can be the wrong answer.</p></div>
+        <div><i>Accuracy</i><p>Coverage depends on the member’s specific plan, so a general answer may not reflect their benefits.</p></div>
       </div>
     </div>
   </div>
@@ -228,13 +228,13 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
 
 <section class="sec" id="build">
   <div class="wrap split">
-    <div class="l"><div class="sticky reveal"><p class="kick">What I built</p><h2>From three accounts to a whole network</h2><p class="muted" style="margin-top:18px">Five pieces that work together, all inside one GoHighLevel setup.</p></div></div>
+    <div class="l"><div class="sticky reveal"><p class="kick">What I built</p><h2>From three accounts to a whole network</h2><p class="muted" style="margin-top:18px">Five connected parts of one GoHighLevel setup.</p></div></div>
     <div class="r"><div class="steps" id="steps"><span class="fill" id="fill"></span>
-      <div class="step" data-n="1"><h3>Three master accounts</h3><p>I designed and built three master sub-accounts with the pipelines, calendars, workflows and settings every agency would need, then turned each into a snapshot.</p><div class="tg"><span>GoHighLevel</span><span>Snapshots</span><span>Pipelines</span></div></div>
-      <div class="step" data-n="2"><h3>Rolled out to 50+ agencies</h3><p>The snapshots were loaded into more than fifty sub-accounts. Every agency starts from the same tested setup and gets its own custom dashboard.</p><div class="tg"><span>Sub-accounts</span><span>Custom dashboards</span></div></div>
-      <div class="step" data-n="3"><h3>Voice AI that answers and books</h3><p>I built Voice AI agents for appointment booking and after-hours calls, with the workflows behind them, so a call at 9 pm still ends with a booked appointment.</p><div class="tg"><span>Voice AI</span><span>Workflows</span><span>Calendars</span></div></div>
-      <div class="step" data-n="4"><h3>Plan-level drug coverage data</h3><p>I built a formulary lookup from the carriers' own machine-readable formulary files: more than 2.4 million rows across 20 states and thousands of plans from UnitedHealthcare, Ambetter, Elevance and Providence. It is stored in Supabase and matched to each member's plan by its plan ID.</p><div class="tg"><span>Supabase</span><span>CMS formulary files</span><span>Data modelling</span></div></div>
-      <div class="step" data-n="5"><h3>An assistant members can ask</h3><p>I connected Conversation AI to that data, so a member can ask in chat or by text whether a drug is covered on their plan and get an answer for their plan, not a general one.</p><div class="tg"><span>Conversation AI</span><span>Chat &amp; SMS</span><span>Integrations</span></div></div>
+      <div class="step" data-n="1"><h3>Three master accounts</h3><p>I designed and built three master sub-accounts with the pipelines, calendars, workflows and settings each agency would need. I then turned each setup into a snapshot.</p><div class="tg"><span>GoHighLevel</span><span>Snapshots</span><span>Pipelines</span></div></div>
+      <div class="step" data-n="2"><h3>Rolled out to 50+ agencies</h3><p>I loaded the snapshots into more than 50 sub-accounts. Each agency account starts from the shared setup and has its own custom dashboard.</p><div class="tg"><span>Sub-accounts</span><span>Custom dashboards</span></div></div>
+      <div class="step" data-n="3"><h3>Voice AI that answers and books</h3><p>I built Voice AI agents and supporting workflows to handle appointment requests and after-hours calls, including booking when the required calendar availability is open.</p><div class="tg"><span>Voice AI</span><span>Workflows</span><span>Calendars</span></div></div>
+      <div class="step" data-n="4"><h3>Plan-level drug coverage data</h3><p>I built a formulary lookup using the carriers’ own machine-readable formulary files: more than 2.4 million rows across 20 states and thousands of plans from UnitedHealthcare, Ambetter, Elevance and Providence. The data is stored in Supabase and matched to each member’s plan using its plan ID.</p><div class="tg"><span>Supabase</span><span>CMS formulary files</span><span>Data modelling</span></div></div>
+      <div class="step" data-n="5"><h3>An assistant members can ask</h3><p>I connected Conversation AI to the data so members can ask in chat or by text whether a medication appears on their plan’s formulary and receive a response based on the matched plan data.</p><div class="tg"><span>Conversation AI</span><span>Chat &amp; SMS</span><span>Integrations</span></div></div>
     </div></div>
   </div>
 </section>
@@ -244,7 +244,7 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
     <div class="l reveal" style="display:flex;flex-direction:column;gap:20px">
       <p class="kick" style="color:var(--acc-soft);margin:0">See it work</p>
       <h2>“Is my medication covered?”</h2>
-      <p class="muted">This is the conversation the system was built for. The assistant finds the member's plan, looks the drug up in that plan's formulary and answers in seconds.</p>
+      <p class="muted">This is the type of conversation the system was built to support. The assistant matches the member’s plan, checks the medication against that plan’s formulary and returns the available information.</p>
       <div class="flowline" aria-label="How the answer is found"><span>Member asks</span><i>→</i><span>Plan matched</span><i>→</i><span>Formulary lookup</span><i>→</i><span>Answer</span></div>
       <button class="replay" id="replay">Replay the conversation</button>
     </div>
@@ -258,8 +258,8 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
 <section class="sec" id="test">
   <div class="wrap">
     <div class="split" style="margin-bottom:48px">
-      <div class="l reveal"><p class="kick">Put to the test</p><h2>Checked against a popular free tool</h2></div>
-      <div class="r reveal"><p class="big">I tested the lookup against a widely used free formulary checker, using the same drug and carrier: Ozempic on UnitedHealthcare.</p><p class="muted">The two tools gave different answers. The checker can only pick an insurer from a list, so it cannot know which plan a member is on. The lookup I built knows the exact plan.</p></div>
+      <div class="l reveal"><p class="kick">Put to the test</p><h2>Comparing plan-level lookup with a general formulary checker</h2></div>
+      <div class="r reveal"><p class="big">I compared the lookup with a widely used free formulary checker using the same medication and carrier: Ozempic on UnitedHealthcare.</p><p class="muted">The two tools returned different results. The checker uses an insurer selection, while the lookup I built matches the member to a specific plan using its plan ID.</p></div>
     </div>
     <div class="verdict reveal">
       <div><small>Free formulary checker</small><b>Tier 5 Specialty</b><p>Insurer picked from a dropdown. No way to choose the member's actual plan.</p></div>
@@ -282,26 +282,26 @@ footer a{color:var(--brass);text-decoration:none;font-weight:600}
   <div class="wrap">
     <div class="split" style="margin-bottom:48px"><div class="l reveal"><p class="kick">The outcome</p><h2>What BeneLoyal has now</h2></div></div>
     <div class="outs reveal">
-      <div><h3>One setup, every agency</h3><p>50+ agencies run on the same tested system, and an update to a snapshot can reach all of them.</p></div>
-      <div><h3>No missed calls</h3><p>Voice AI answers after hours and books appointments straight into the calendar.</p></div>
-      <div><h3>Answers members can trust</h3><p>Coverage answers come from the member's own plan, not a general list.</p></div>
+      <div><h3>One shared setup across the agency network</h3><p>More than 50 agency sub-accounts use the shared setup. Updates to a snapshot can be rolled out across the accounts.</p></div>
+      <div><h3>After-hours call handling</h3><p>Voice AI can answer after-hours calls and book appointments when calendar availability allows.</p></div>
+      <div><h3>Plan-specific formulary information</h3><p>The assistant checks formulary information matched to the member’s plan rather than relying on a general insurer list.</p></div>
       <div><h3>Ready for what's next</h3><p>The plan-level data supports BeneLoyal's next goal: comparing a member's medications across the plans on offer.</p></div>
     </div>
-    <div class="note reveal"><span class="mono">OQ</span><div><p>“This project used almost everything I do: snapshots, dashboards, Voice AI, Conversation AI, workflows and data. It's my favourite because the result helps people get clear answers about their health cover.”</p><small>Queen · also a Registered Nurse, so medication questions are familiar ground</small></div></div>
+    <div class="note reveal"><span class="mono">OQ</span><div><p>“This project brought together much of the work I do: snapshots, dashboards, Voice AI, Conversation AI, workflows and data. I value it because it brings those systems together to help members find plan-specific health coverage information.”</p><small>Queen · Registered Nurse</small></div></div>
     <div class="stack reveal"><span>GoHighLevel</span><span>Snapshots</span><span>Custom dashboards</span><span>Voice AI</span><span>Conversation AI</span><span>Workflows</span><span>Supabase</span><span>CMS formulary data</span></div>
   </div>
 </section>
 
 <section style="padding:0 0 120px">
   <div class="wrap reveal">
-    <a class="next" href="/asf/"><small>Next case study · Fitness industry</small><b>A fitness business that runs itself</b><span>ASF · 67 workflows running with zero errors</span><span class="arr"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="next" href="/asf/"><small>Next case study · Fitness industry</small><b>A fitness business with connected workflows</b><span>ASF · 67 workflows running with zero errors</span><span class="arr"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
   </div>
 </section>
 
 <section id="book">
   <div class="wrap">
-    <h2 class="reveal">Need a system that scales like this <em>one?</em></h2>
-    <p class="reveal" style="max-width:48ch;margin:0 auto 40px;color:rgba(247,244,238,.82)">A 30-minute call. You'll leave with a clear plan, whether we work together or not.</p>
+    <h2 class="reveal">Need a system that can support a <em>growing network?</em></h2>
+    <p class="reveal" style="max-width:48ch;margin:0 auto 40px;color:rgba(247,244,238,.82)">Book a 30-minute call to talk about the systems your business needs.</p>
     <a class="btn acc reveal" href="#book">Book a call <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     <footer><span>© 2026 Olanrewaju Oluwasewamipe Queen</span><a href="/">Back to the homepage</a></footer>
   </div>
