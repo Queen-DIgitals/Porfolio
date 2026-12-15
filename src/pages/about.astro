@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import VideoReview from '../components/VideoReview.astro';
 ---
 <Base title={"About | Olanrewaju Oluwasewamipe Queen"} description={"CRM and automation specialist, GoHighLevel builder and Registered Nurse, working remotely with businesses worldwide."}>
 <style is:global>
@@ -291,6 +292,8 @@ html{scroll-behavior:smooth}
 .dots button.on{width:34px;background:var(--acc)}
 .dots button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:600px){.rv{min-height:330px}}
+.rv-video{max-width:820px;margin:72px auto 0}
+.rv-video h3{text-align:center;font:500 clamp(26px,3vw,36px)/1.15 Fraunces,serif;color:var(--teal);margin:0 0 26px}
 
 </style>
 <div id="bar"></div>
@@ -383,6 +386,7 @@ html{scroll-behavior:smooth}
     <p class="kick" style="text-align:center">Client reviews</p>
     <div class="rv" id="rv" aria-live="polite"><blockquote class="on"><span class="stars" aria-label="5 stars">★★★★★</span><p>Excellent work! I would absolutely recommend her for any GHL or AI project.</p><cite>Verified client · GoHighLevel and AI project</cite></blockquote><blockquote class=""><span class="stars" aria-label="5 stars">★★★★★</span><p>Best in the game for sure, and I have dealt with several people on this platform.</p><cite>Verified client · A2P registration</cite></blockquote><blockquote class=""><span class="stars" aria-label="5 stars">★★★★★</span><p>Very patient with us getting all of our ducks in a row to get the project off the ground. Highly recommend.</p><cite>Verified client · Marketing project</cite></blockquote><blockquote class=""><span class="stars" aria-label="5 stars">★★★★★</span><p>Very knowledgeable. Did exceptionally well. Recommended!</p><cite>Verified client · GoHighLevel project</cite></blockquote><blockquote class=""><span class="stars" aria-label="5 stars">★★★★★</span><p>Was able to get me verified with A2P on GoHighLevel.</p><cite>Verified client · A2P registration</cite></blockquote><blockquote class=""><span class="stars" aria-label="5 stars">★★★★★</span><p>She followed my brand style perfectly, delivered clean and visually appealing graphics, and wrote thoughtful captions.</p><cite>Verified client · Wellness brand · Social media</cite></blockquote></div>
     <div class="dots" id="dots"><button class="on" aria-label="Show review 1"></button><button class="" aria-label="Show review 2"></button><button class="" aria-label="Show review 3"></button><button class="" aria-label="Show review 4"></button><button class="" aria-label="Show review 5"></button><button class="" aria-label="Show review 6"></button></div>
+    <div class="rv-video"><h3>Hear it from a client</h3><VideoReview /></div>
   </div>
 </section>
 

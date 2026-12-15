@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import VideoReview from '../components/VideoReview.astro';
 ---
 <Base title={"Olanrewaju Oluwasewamipe Queen | CRM, Automation & AI Agents"} description={"I build GoHighLevel CRM systems, workflow automations, AI voice and chat agents, and funnels that capture leads, follow up for you and keep your business running."} bodyClass="locked">
 <style is:global>
@@ -235,6 +236,19 @@ footer button{background:none;border:0;color:var(--brass);font:600 14px Manrope,
 
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+
+/* client reviews */
+#voices{padding:120px 0;background:var(--sand)}
+.voices{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.voices h2{font:500 clamp(34px,4vw,52px)/1.08 Fraunces,serif;color:var(--teal);margin:0 0 30px}
+.vq{display:flex;flex-direction:column;gap:18px;margin-bottom:30px}
+.vq blockquote{margin:0;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.vq blockquote:last-child{border-bottom:0;padding-bottom:0}
+.vq p{font:400 21px/1.35 Fraunces,serif;color:var(--ink)}
+.vq p::before{content:"\201C";color:var(--acc)}.vq p::after{content:"\201D";color:var(--acc)}
+.vq cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--mute)}
+.vq cite b{color:var(--brass);letter-spacing:2px;font-weight:400;margin-right:6px}
+@media(max-width:900px){.voices{grid-template-columns:1fr;gap:40px}#voices{padding:90px 0}}
 </style>
 <div id="bar"></div>
 
@@ -333,6 +347,22 @@ footer button{background:none;border:0;color:var(--brass);font:600 14px Manrope,
       <p style="color:var(--mute);font-size:15px">Also a Registered Nurse, which helps when I build for clinics and healthcare businesses.</p>
       <a class="ghost" href="/about/" style="width:fit-content">More about me</a>
     </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap voices">
+    <div class="reveal">
+      <p class="kick">What clients say</p>
+      <h2>Don’t just take my word for it.</h2>
+      <div class="vq">
+        <blockquote><p>Excellent work! I would absolutely recommend her for any GHL or AI project.</p><cite><b>★★★★★</b>Verified client · GoHighLevel and AI project</cite></blockquote>
+        <blockquote><p>Best in the game for sure, and I have dealt with several people on this platform.</p><cite><b>★★★★★</b>Verified client · A2P registration</cite></blockquote>
+        <blockquote><p>Very knowledgeable. Did exceptionally well. Recommended!</p><cite><b>★★★★★</b>Verified client · GoHighLevel project</cite></blockquote>
+      </div>
+      <a class="ghost" href="/about/#reviews" style="width:fit-content">Read more reviews</a>
+    </div>
+    <div class="reveal"><VideoReview /></div>
   </div>
 </section>
 
