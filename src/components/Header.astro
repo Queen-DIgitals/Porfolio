@@ -1,0 +1,34 @@
+---
+// The site header. `current` highlights the page you are on.
+// `home` switches on the Services dropdown and makes the logo scroll to the top (homepage only).
+interface Props { current?: 'work' | 'about'; home?: boolean }
+const { current, home = false } = Astro.props;
+const menu = [
+  { name: 'CRM & Automation', href: '/crm-automation/', items: [
+    ['GoHighLevel setup', '#s1'], ['Workflow automation', '#s2'], ['AI agents & chatbots', '#s3'], ['Email, SMS & reputation', '#s4']] },
+  { name: 'Websites & Content', href: '/websites-funnels-content/', items: [
+    ['Funnels & landing pages', '#s1'], ['Websites & UX/UI', '#s2'], ['Social media management', '#s3'], ['Graphics & content', '#s4']] },
+  { name: 'Healthcare Support', href: '/healthcare/', items: [
+    ['Medical virtual assistance', '#s3'], ['Clinic automations', '#s1'], ['Healthcare AI assistants', '#s2']] },
+];
+---
+<header id="hd">
+  <div class="wrap"><nav aria-label="Main">
+    <a class="logo" href={home ? '#top' : '/'}><span class="mono">OQ</span><span><b>Olanrewaju Oluwasewamipe Queen</b><small>CRM · Automation · AI agents</small></span></a>
+    <div class="links">
+      {home ? (
+        <div class="drop"><button aria-haspopup="true">Services ▾</button>
+          <div class="menu">
+            {menu.map((m) => (
+              <div><strong><a href={m.href} style="all:unset;cursor:pointer">{m.name}</a></strong>{m.items.map(([label, hash]) => <a href={m.href + hash}>{label}</a>)}</div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <a href="/#services">Services</a>
+      )}
+      <a href="/work/" aria-current={current === 'work' ? 'page' : undefined}>Work</a><a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+      <a class="btn acc" href="#book">Book a call</a>
+    </div>
+  </nav></div>
+</header>

@@ -1,0 +1,475 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title={"Case study: ASF \u00b7 Fitness | Olanrewaju Oluwasewamipe Queen"} description={"A fitness business running on 67 GoHighLevel workflows with zero errors: follow-ups, check-ins, lead capture and a custom dashboard."}>
+<style is:global>
+:root{color-scheme:light;--teal:#0F4C4A;--deep:#0A3533;--ivory:#F7F4EE;--sand:#EFE9DF;--ink:#1E2A29;--mute:#4A5654;--line:#D9D2C5;--brass:#C9A45C;--acc:#7A2335;--acc-soft:#E9B3BE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em;margin:0;color:var(--teal)}
+a{color:inherit}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 16px Manrope,sans-serif;transition:transform .25s,box-shadow .3s}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:hover{box-shadow:0 10px 30px -10px rgba(122,35,53,.7)}
+.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.kick{font-weight:600;color:var(--acc);font-size:15px;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.seen{opacity:1;transform:none}
+
+/* nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .4s,background .4s,box-shadow .4s}
+header.solid{background:rgba(247,244,238,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header.hide{transform:translateY(-100%)}
+header:not(.solid) .logo b,header:not(.solid) .links>a:not(.btn),header:not(.solid) .back{color:var(--ivory)}
+header:not(.solid) .logo small{color:rgba(247,244,238,.7)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.mono{width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--brass);display:grid;place-items:center;font:600 16px Fraunces,serif;border:1px solid rgba(201,164,92,.5)}
+.logo b{font:600 17px Fraunces,serif;color:var(--teal);display:block;line-height:1.2;transition:color .4s}
+.logo small{font-size:12px;color:var(--mute)}
+.links{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
+.links>a:not(.btn){text-decoration:none;color:var(--ink);padding:10px 0;position:relative;transition:color .4s}
+.links>a:not(.btn)::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:var(--acc-soft);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links>a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:820px){.links>a:not(.btn){display:none}.logo small{display:none}.logo b{font-size:14px;max-width:150px}.links .btn{padding:0 16px;font-size:14px;min-height:44px}}
+
+/* hero */
+.hero{background:radial-gradient(80% 70% at 90% 10%,#1a6762 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 65%),linear-gradient(160deg,#0d4442,#062422 60%,#0b2c36);color:var(--ivory);padding:150px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,224,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,224,180,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:999 1 540px;display:flex;flex-direction:column;gap:24px}
+.crumb{font-size:14px;color:rgba(247,244,238,.7)}
+.crumb a{text-decoration:none;color:var(--brass)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-soft);border:1px solid rgba(233,179,190,.45);padding:7px 14px;border-radius:99px}
+.hero h1{color:var(--ivory);font-size:clamp(40px,5.6vw,80px);line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--acc-soft)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .1em 0;margin-right:-.1em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.go .hero h1 .w>span{transform:none}
+.hero .sub{font-size:19px;color:rgba(247,244,238,.82);max-width:56ch}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.go .fade{opacity:1;transform:none}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding-top:26px;border-top:1px solid rgba(247,244,238,.18);margin-top:8px}
+.meta span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:4px;font-weight:700}
+.meta b{font-weight:500;font-size:15px;color:var(--ivory)}
+.diagram{flex:1 1 380px;max-width:500px;margin:0 auto;aspect-ratio:1/1;position:relative}
+.diagram svg{width:100%;height:100%}
+.diagram .ln{stroke:rgba(201,164,92,.38);stroke-width:1.2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s}
+.go .diagram .ln{stroke-dashoffset:0}
+.diagram .hub{fill:var(--acc)}
+.diagram .node{fill:var(--teal);stroke:var(--brass);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.go .diagram .node{transform:scale(1)}
+.diagram text{fill:var(--ivory);font:600 13px Manrope,sans-serif}
+.pulse-dot{fill:var(--acc-soft)}
+
+/* stats band */
+.band{background:var(--deep);color:var(--ivory);padding:0 0 70px}
+.band .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid rgba(247,244,238,.14)}
+.band .grid>div{padding:34px 24px 0;border-left:1px solid rgba(247,244,238,.14)}
+.band .grid>div:first-child{border-left:0;padding-left:0}
+.band b{display:block;font:500 clamp(40px,4.6vw,62px)/1 Fraunces,serif}
+.band span{display:block;font-size:14px;color:rgba(247,244,238,.7);margin-top:10px}
+@media(max-width:700px){.band .grid>div{border-left:0;padding-left:0}}
+
+/* sections */
+.sec{padding:120px 0}
+.split{display:flex;flex-wrap:wrap;gap:60px}
+.split>.l{flex:1 1 300px}
+.split>.r{flex:2 1 520px;display:flex;flex-direction:column;gap:22px}
+.sec h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
+.big{font:400 clamp(22px,2.4vw,30px)/1.4 Fraunces,serif;color:var(--teal)}
+.muted{color:var(--mute)}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+.needs div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.needs i{font:500 italic 30px/1 Fraunces,serif;color:var(--acc);display:block;margin-bottom:10px}
+.needs p{font-size:15px;color:var(--mute)}
+
+/* build steps */
+#build{background:var(--sand)}
+.steps{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:44px}
+.steps::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.steps .fill{position:absolute;left:13px;top:8px;width:2px;height:0;background:var(--acc);transition:height .2s linear}
+.step{position:relative;background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line);opacity:.35;transform:translateX(16px);transition:opacity .7s,transform .7s,border-color .7s,box-shadow .7s}
+.step.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 26px 50px -34px rgba(10,53,51,.55)}
+.step::before{content:attr(data-n);position:absolute;left:-44px;top:28px;width:28px;height:28px;border-radius:50%;background:var(--sand);border:2px solid var(--line);display:grid;place-items:center;font:700 12px Manrope,sans-serif;color:var(--mute);transition:.5s}
+.step.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.step h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.step p{color:var(--mute)}
+.step .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.step .tg span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--sand);color:var(--teal)}
+.sticky{position:sticky;top:110px;align-self:flex-start}
+
+/* chat demo */
+#demo{background:var(--deep);color:var(--ivory)}
+#demo h2{color:var(--ivory)}
+#demo .muted{color:rgba(247,244,238,.78)}
+.phone{flex:1 1 360px;max-width:420px;margin:0 auto;background:#fff;color:var(--ink);border-radius:30px;padding:20px;box-shadow:0 50px 90px -40px #000;display:flex;flex-direction:column;gap:12px;min-height:470px}
+.ph-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--sand);font-weight:700;font-size:15px}
+.ph-h .mono{width:36px;height:36px;font-size:13px}
+.ph-h small{display:block;font-weight:500;font-size:12px;color:#2f7d5b}
+.m{font-size:15px;line-height:1.45;padding:10px 14px;border-radius:16px;max-width:86%;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.m.a{background:var(--sand);border-bottom-left-radius:5px}
+.m.u{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.m.a b{color:var(--acc)}
+.m small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.typing{display:flex;gap:5px;padding:13px 14px;background:var(--sand);border-radius:16px;width:fit-content;animation:pop .3s}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.flowline span{border:1px solid rgba(247,244,238,.25);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.flowline i{color:var(--acc-soft);font-style:normal}
+.replay{align-self:flex-start;background:none;border:1px solid rgba(247,244,238,.35);color:var(--ivory);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Manrope,sans-serif;cursor:pointer}
+
+/* comparison */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--sand)}
+.cmp thead th.me{color:#fff;background:var(--acc)}
+.cmp td:first-child{font-weight:700;color:var(--teal);width:22%}
+.cmp td.me{background:color-mix(in srgb,var(--acc-soft) 18%,#fff);color:var(--ink);font-weight:500}
+.cmp tbody tr{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.seen .cmp tbody tr{opacity:1;transform:none}
+.tbl{overflow-x:auto;border-radius:20px}
+.verdict{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.verdict div{flex:1 1 260px;border-radius:20px;padding:26px;background:#fff;border:1px solid var(--line)}
+.verdict div.me{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.verdict small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.verdict b{display:block;font:500 clamp(26px,2.8vw,36px)/1.1 Fraunces,serif}
+.verdict p{font-size:14px;margin-top:8px;opacity:.85}
+
+/* outcome */
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.outs div{border-top:2px solid var(--acc);padding-top:20px}
+.outs h3{font-size:22px;margin-bottom:8px}
+.outs p{color:var(--mute);font-size:15px}
+.note{margin-top:60px;display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.note .mono{flex:none;width:52px;height:52px;font-size:18px}
+.note p{font:400 clamp(19px,1.9vw,23px)/1.45 Fraunces,serif;color:var(--teal)}
+.note small{display:block;margin-top:10px;font:500 14px Manrope,sans-serif;color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stack span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;background:#fff}
+
+/* next */
+.next{display:block;text-decoration:none;background:var(--sand);border-radius:26px;padding:48px;position:relative;overflow:hidden;transition:background .5s}
+.next:hover{background:var(--teal)}
+.next small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);transition:color .5s}
+.next b{display:block;font:500 clamp(30px,4.4vw,58px)/1.05 Fraunces,serif;color:var(--teal);margin-top:12px;transition:color .5s}
+.next span{display:block;margin-top:14px;color:var(--mute);transition:color .5s}
+.next:hover small{color:var(--acc-soft)}.next:hover b,.next:hover span{color:var(--ivory)}
+.next .arr{position:absolute;right:44px;bottom:40px;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;transition:transform .5s}
+.next:hover .arr{transform:rotate(-45deg) scale(1.08)}
+@media(max-width:700px){.next{padding:32px 28px 110px}.next .arr{left:28px;right:auto;bottom:28px}}
+
+/* closing */
+#book{background:var(--teal);color:var(--ivory);padding:120px 0 60px;text-align:center}
+#book h2{color:var(--ivory);font-size:clamp(36px,5.4vw,72px);line-height:1.04;max-width:15ch;margin:0 auto 32px}
+#book h2 em{color:var(--acc-soft)}
+#book .btn{font-size:18px;min-height:60px;padding:0 36px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:100px;padding-top:28px;border-top:1px solid rgba(247,244,238,.2);font-size:14px;color:rgba(247,244,238,.75)}
+footer a{color:var(--brass);text-decoration:none;font-weight:600}
+
+@media(max-width:860px){.sticky{position:static}}
+@media(max-width:700px){.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto!important}.cmp tr{border-bottom:1px solid var(--line);padding:16px 20px}.cmp tr:last-child{border-bottom:0}.cmp td{border:0!important;padding:4px 0}.cmp td:not(:first-child)::before{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.cmp td:nth-child(2)::before{content:"Free checker"}.cmp td.me{background:none;margin-top:6px}.cmp td.me::before{content:"The lookup I built";color:var(--acc)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}.step{opacity:1;transform:none}}
+/* ASF extras */
+.health{flex:1 1 380px;max-width:470px;margin:0 auto;background:rgba(247,244,238,.06);border:1px solid rgba(247,244,238,.16);border-radius:26px;padding:26px;backdrop-filter:blur(6px)}
+.health h3{color:var(--ivory);font:600 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.health h3 i{font-style:normal;color:#7fe0b4;display:flex;align-items:center;gap:8px;letter-spacing:.04em;text-transform:none;font-size:13px}
+.health h3 i::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0b4;box-shadow:0 0 0 0 rgba(127,224,180,.6);animation:png 1.8s infinite}
+@keyframes png{100%{box-shadow:0 0 0 10px transparent}}
+.hrow{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid rgba(247,244,238,.1);opacity:0;transform:translateX(18px);transition:opacity .6s,transform .6s}
+.go .hrow{opacity:1;transform:none}
+.hrow .ck{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(127,224,180,.14);display:grid;place-items:center;color:#7fe0b4}
+.hrow .ck path{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .5s}
+.go .hrow .ck path{stroke-dashoffset:0}
+.hrow b{font-weight:600;font-size:15px;color:var(--ivory);flex:1}
+.hrow span{font-size:13px;color:rgba(247,244,238,.7);text-align:right}
+
+/* try it */
+.tabs{display:flex;flex-wrap:wrap;gap:10px}
+.tabs button{border:1px solid rgba(247,244,238,.3);background:none;color:var(--ivory);border-radius:999px;min-height:48px;padding:0 20px;font:600 15px Manrope,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tabs button:hover{border-color:var(--acc-soft)}
+.tabs button[aria-pressed=true]{background:var(--acc-soft);color:var(--deep);border-color:var(--acc-soft)}
+.tagline2{font:600 14px Manrope,sans-serif;color:rgba(247,244,238,.7)}
+.tagline2 code{font:600 14px ui-monospace,Menlo,monospace;background:rgba(247,244,238,.1);color:var(--acc-soft);padding:3px 8px;border-radius:6px}
+.board{flex:1 1 420px;max-width:520px;margin:0 auto;background:#fff;color:var(--ink);border-radius:26px;padding:26px;box-shadow:0 50px 90px -40px #000;min-height:430px;display:flex;flex-direction:column;gap:14px}
+.board .bt{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--sand);font-weight:700;font-size:15px}
+.board .bt .chipt{margin-left:auto;font:600 12px ui-monospace,Menlo,monospace;background:var(--sand);color:var(--acc);padding:5px 10px;border-radius:6px;animation:pop .4s}
+.ev{display:flex;gap:14px;align-items:flex-start;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.ev .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sand);color:var(--teal)}
+.ev.auto .ic{background:var(--teal);color:#fff}
+.ev small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ev p{font-size:15px;line-height:1.45}
+.ev.wait{opacity:.75}
+.ev.wait .ic{background:none;border:1.5px dashed var(--line)}
+
+/* pipeline */
+.pipe{display:flex;flex-direction:column;gap:14px}
+.prow{display:grid;grid-template-columns:150px 1fr 48px;gap:16px;align-items:center}
+.prow b{font-weight:600;font-size:15px;color:var(--teal)}
+.prow .tr{height:16px;border-radius:99px;background:var(--sand);overflow:hidden}
+.prow .tr i{display:block;height:100%;width:0;border-radius:99px;background:var(--teal);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.prow.won .tr i{background:var(--acc)}
+.prow span{font:500 22px Fraunces,serif;color:var(--teal);text-align:right}
+.mail{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.mail div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.mail svg{width:96px;height:96px}
+.mail .rg{fill:none;stroke:var(--sand);stroke-width:9}
+.mail .rv{fill:none;stroke:var(--acc);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+.mail text{font:500 21px Fraunces,serif;fill:var(--teal)}
+.mail span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.prow{grid-template-columns:96px 1fr 36px;gap:10px}.prow b{font-size:13px}}
+.dash{display:flex;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -50px rgba(10,53,51,.55);min-height:400px}
+.dash nav{align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;flex:0 0 250px;background:#1f2a37;padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.dash nav .dt{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:14px;padding:4px 10px 16px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:8px}
+.dash nav button{all:unset;display:block;flex:none;text-align:left;cursor:pointer;color:rgba(255,255,255,.7);font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;position:relative;overflow:hidden;transition:background .3s,color .3s}
+.dash nav button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.dash nav button[aria-selected=true]{background:rgba(233,179,190,.16);color:#fff}
+.dash nav button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc-soft)}
+.dash nav button[aria-selected=true] i{animation:prog 4.2s linear forwards}
+.dash.paused nav button i{animation:none!important;width:0}
+@keyframes prog{to{width:100%}}
+.dpanel{flex:1;padding:28px;background:#f4f5f7;display:flex;flex-direction:column;gap:18px}
+.dhead{background:var(--acc);color:#fff;font-weight:700;font-size:15px;padding:10px 16px;border-radius:8px;display:flex;justify-content:space-between;animation:pop .4s}
+.dhead small{font-weight:500;opacity:.8}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.tile{background:#fff;border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:12px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+.tile span{font-size:13px;font-weight:700;color:var(--acc)}
+.tile b{font:500 clamp(30px,3vw,40px)/1 Fraunces,serif;color:var(--acc)}
+.dsrc{margin-top:auto;padding-top:18px;border-top:1px solid #e3e5e9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.dsrc span{margin-right:4px}.dsrc b{font-weight:600;background:#fff;border:1px solid #e3e5e9;border-radius:99px;padding:4px 10px;color:var(--ink)}
+@media(max-width:760px){.dash{flex-direction:column}.dash nav{flex:none;flex-direction:row;align-items:center;overflow-x:auto;padding:12px;scrollbar-width:none}.dash nav .dt{display:none}.dash nav button{white-space:nowrap}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div id="bar"></div>
+<Header />
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="crumb fade"><a href="/work/">Work</a> / ASF</p>
+      <span class="pill fade">Fitness industry · Case study</span>
+      <h1 id="h1">A fitness business that <em>runs itself.</em></h1>
+      <p class="sub fade" style="transition-delay:.7s">ASF is a busy membership fitness business. I manage their GoHighLevel account day to day: the lead capture, the follow-ups for missed and cancelled consults, the new-client check-ins, the email and texting, and the reporting that shows the owner where every lead stands.</p>
+      <div class="meta fade" style="transition-delay:.9s">
+        <div><span>Client</span><b>ASF</b></div>
+        <div><span>Industry</span><b>Fitness &amp; memberships</b></div>
+        <div><span>My role</span><b>GoHighLevel account manager (ongoing)</b></div>
+        <div><span>Services</span><b>CRM · Automation · Email &amp; SMS</b></div>
+      </div>
+    </div>
+    <div class="health" aria-label="Account health check">
+      <h3>Account health check <i>All systems running</i></h3>
+      <div class="hrow" style="transition-delay:1s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>Workflows</b><span>67 built, 0 errors</span></div>
+      <div class="hrow" style="transition-delay:1.25s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>Texting (A2P)</b><span>Brand &amp; campaign approved</span></div>
+      <div class="hrow" style="transition-delay:1.5s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>Email delivery</b><span>1,085 of 1,088 delivered</span></div>
+      <div class="hrow" style="transition-delay:1.75s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>New lead capture</b><span>Straight into the pipeline</span></div>
+      <div class="hrow" style="transition-delay:2s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>Consult follow-ups</b><span>Live and tested</span></div>
+      <div class="hrow" style="transition-delay:2.25s"><span class="ck"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 8.5l4 4 8-9"/></svg></span><b>New-client check-ins</b><span>Live</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="grid reveal" id="nums">
+    <div><b data-n="67">0</b><span>workflows in the account</span></div>
+    <div><b data-n="0">0</b><span>workflow errors at the last audit</span></div>
+    <div><b data-n="9104" data-c="1">0</b><span>contacts, including 706 active members</span></div>
+    <div><b data-n="128">0</b><span>deals tracked in the pipeline</span></div>
+    <div><b data-n="49" data-s="%">0</b><span>email open rate in one week</span></div>
+  </div></div>
+</section>
+
+<section class="sec" id="challenge">
+  <div class="wrap split">
+    <div class="l reveal"><p class="kick">The challenge</p><h2>A busy front desk, and leads that slip through</h2></div>
+    <div class="r reveal">
+      <p class="big">A membership business lives on consults. When someone cancels or doesn't show up, the chance to win them back is in the next few days, and a busy front desk can't chase everyone by hand.</p>
+      <div class="needs">
+        <div><i>Follow-up</i><p>Cancelled and missed consults need a quick, friendly nudge to rebook.</p></div>
+        <div><i>Onboarding</i><p>New members need checking in on in their first weeks, when they're most likely to drop off.</p></div>
+        <div><i>Visibility</i><p>The owner needs a pipeline and dashboard that show where every lead really stands.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap split">
+    <div class="l"><div class="sticky reveal"><p class="kick">What I built and run</p><h2>Seven systems, one account</h2><p class="muted" style="margin-top:18px">All inside GoHighLevel, and all looked after week to week.</p></div></div>
+    <div class="r"><div class="steps" id="steps"><span class="fill" id="fill"></span>
+      <div class="step" data-n="1"><h3>Lead capture into the pipeline</h3><p>Every form enquiry lands as a New Lead in the pipeline. If someone fills in a form again, their card moves back to New Lead automatically, so nobody gets lost.</p><div class="tg"><span>Forms</span><span>Pipelines</span><span>Workflows</span></div></div>
+      <div class="step" data-n="2"><h3>Follow-ups for cancelled and missed consults</h3><p>A cancelled or no-show consult triggers an email and a text straight away. If the person still hasn't joined three days later, a second email and text go out.</p><div class="tg"><span>Email</span><span>SMS</span><span>Wait steps &amp; conditions</span></div></div>
+      <div class="step" data-n="3"><h3>A one-tag system for the front desk</h3><p>The front desk adds one tag when a consult is booked, cancelled or missed, and everything else runs on its own. I wrote a simple guide so the whole team uses it the same way.</p><div class="tg"><span>Tags</span><span>Team training</span><span>Process design</span></div></div>
+      <div class="step" data-n="4"><h3>New-client check-ins</h3><p>New members get check-ins at day 7 and day 30, so the business stays in touch in the weeks that matter most.</p><div class="tg"><span>Onboarding</span><span>Workflows</span></div></div>
+      <div class="step" data-n="5"><h3>Email and texting that deliver</h3><p>I got A2P texting approved for both the brand and the campaign, and keep email delivery healthy. In one week, 1,085 of 1,088 emails were delivered and 49% were opened.</p><div class="tg"><span>A2P 10DLC</span><span>Deliverability</span><span>Compliance</span></div></div>
+      <div class="step" data-n="6"><h3>A dashboard for the whole business</h3><p>One custom dashboard shows leads and members, the lead funnel, Google Ads, email health, social media, Google Business Profile, reviews, calls and website traffic, all in one place.</p><div class="tg"><span>Custom dashboards</span><span>Reporting</span><span>Integrations</span></div></div>
+      <div class="step" data-n="7"><h3>A full Q4 audit</h3><p>I checked every workflow, the pipeline, tags, contacts and the dashboard, then made a clear plan: fix the reporting first, close the automation gaps, then tidy up.</p><div class="tg"><span>Auditing</span><span>Reporting</span><span>Dashboards</span></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="demo">
+  <div class="wrap split" style="align-items:center">
+    <div class="l reveal" style="display:flex;flex-direction:column;gap:20px">
+      <p class="kick" style="color:var(--acc-soft);margin:0">Try it</p>
+      <h2>One tag. Everything else runs.</h2>
+      <p class="muted">Pick what happened at the front desk and see what the system does next, with no extra work from the team.</p>
+      <div class="tabs" role="group" aria-label="What happened">
+        <button data-k="cancel" aria-pressed="true">Consult cancelled</button>
+        <button data-k="noshow" aria-pressed="false">Didn't show up</button>
+        <button data-k="booked" aria-pressed="false">Consult booked</button>
+      </div>
+    </div>
+    <div class="board reveal" id="board" aria-live="polite">
+      <div class="bt"><span class="mono" style="width:34px;height:34px;font-size:12px">GHL</span><span>Contact timeline</span><span class="chipt" id="tagChip">consult-canceled</span></div>
+      <div id="evs" style="display:flex;flex-direction:column;gap:14px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dashboard">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px">
+      <div class="l reveal"><p class="kick">The dashboard</p><h2>The whole business on one screen</h2></div>
+      <div class="r reveal"><p class="big">I built a custom GoHighLevel dashboard that brings leads, members, ads, email, social media, Google reviews, calls and website traffic together, so the owner can see the week at a glance without opening ten different tools.</p><p class="muted">Below is a recreation with one week of real figures. Click a section, or let it play.</p></div>
+    </div>
+    <div class="dash reveal" id="dash">
+      <nav aria-label="Dashboard sections"><span class="dt"><span class="mono" style="width:30px;height:30px;font-size:11px">ASF</span>Leads &amp; Performance</span></nav>
+      <div class="dpanel" aria-live="polite"><div class="dhead" id="dhead"></div><div class="tiles" id="tiles"></div><div class="dsrc"><span>Pulls live data from</span><b>GoHighLevel</b><b>Google Ads</b><b>Google Business Profile</b><b>Social accounts</b><b>Website tracking</b><b>Phone calls</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="numbers">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px">
+      <div class="l reveal"><p class="kick">The numbers</p><h2>Every lead, visible</h2></div>
+      <div class="r reveal"><p class="big">The pipeline tracks 128 deals from first enquiry to new member, so the owner can see at a glance what needs a follow-up.</p></div>
+    </div>
+    <div class="pipe reveal" id="pipe">
+      <div class="prow"><b>New lead</b><span class="tr"><i data-v="10"></i></span><span>10</span></div>
+      <div class="prow"><b>Contacted</b><span class="tr"><i data-v="42"></i></span><span>42</span></div>
+      <div class="prow"><b>Consult booked</b><span class="tr"><i data-v="27"></i></span><span>27</span></div>
+      <div class="prow won"><b>Closed won</b><span class="tr"><i data-v="34"></i></span><span>34</span></div>
+      <div class="prow"><b>Closed lost</b><span class="tr"><i data-v="12"></i></span><span>12</span></div>
+      <div class="prow"><b>Lead lost</b><span class="tr"><i data-v="3"></i></span><span>3</span></div>
+    </div>
+    <h3 class="reveal" style="font-size:clamp(24px,2.6vw,32px);margin:80px 0 24px">One week of email</h3>
+    <div class="mail reveal" id="mail">
+      <div><svg viewBox="0 0 100 100"><circle class="rg" cx="50" cy="50" r="42"/><circle class="rv" cx="50" cy="50" r="42" data-p="99.7"/><text x="50" y="57" text-anchor="middle">99.7%</text></svg><span>delivered (1,085 of 1,088)</span></div>
+      <div><svg viewBox="0 0 100 100"><circle class="rg" cx="50" cy="50" r="42"/><circle class="rv" cx="50" cy="50" r="42" data-p="49"/><text x="50" y="57" text-anchor="middle">49%</text></svg><span>opened</span></div>
+      <div><svg viewBox="0 0 100 100"><circle class="rg" cx="50" cy="50" r="42"/><circle class="rv" cx="50" cy="50" r="42" data-p="0.3"/><text x="50" y="57" text-anchor="middle">3</text></svg><span>bounced, out of 1,088</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px"><div class="l reveal"><p class="kick">The outcome</p><h2>What ASF has now</h2></div></div>
+    <div class="outs reveal">
+      <div><h3>No consult forgotten</h3><p>Every cancelled or missed consult gets a follow-up the same day, and another three days later.</p></div>
+      <div><h3>A front desk that stays simple</h3><p>One tag per event. The team doesn't send anything by hand, and the system does the rest.</p></div>
+      <div><h3>New members looked after</h3><p>Check-ins at day 7 and day 30 keep new members engaged in their first month.</p></div>
+      <div><h3>The week at a glance</h3><p>One dashboard replaces checking ads, social, reviews, calls and the website separately.</p></div>
+      <div><h3>A healthy account</h3><p>67 workflows with no errors, approved texting and email that reaches the inbox.</p></div>
+    </div>
+    <div class="note reveal"><span class="mono">OQ</span><div><p>Next up: reputation management. I've proposed asking happy members for a Google review after their day-30 check-in, sending unhappy replies privately to the owner first, and showing reviews on the dashboard next to leads and sales.</p><small>The plan for the next phase of work</small></div></div>
+    <div class="stack reveal"><span>GoHighLevel</span><span>Workflows</span><span>Pipelines</span><span>Tags</span><span>Email marketing</span><span>SMS &amp; A2P</span><span>Custom dashboards</span><span>Google Ads</span><span>Google Business Profile</span><span>Auditing</span></div>
+  </div>
+</section>
+
+<section style="padding:0 0 120px">
+  <div class="wrap reveal">
+    <a class="next" href="/money-method/"><small>Next case study · Finance industry</small><b>Finance know-how, turned into sales</b><span>Money Method Co. · A live site, funnels and automations in GoHighLevel</span><span class="arr"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2 class="reveal">Want your business to <em>run itself?</em></h2>
+    <p class="reveal" style="max-width:48ch;margin:0 auto 40px;color:rgba(247,244,238,.82)">A 30-minute call. You'll leave with a clear plan, whether we work together or not.</p>
+    <a class="btn acc reveal" href="#book">Book a call <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <footer><span>© 2026 Olanrewaju Oluwasewamipe Queen</span><a href="/">Back to the homepage</a></footer>
+  </div>
+</section>
+</main>
+<script is:inline>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const h1=$('#h1');
+const wrapWords=(node,start)=>{let i=start;for(const n of [...node.childNodes]){if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.transitionDelay=(0.06*i++ +0.15)+'s';w.append(s);f.append(w)});n.replaceWith(f)}else{i=wrapWords(n,i)}}return i};
+wrapWords(h1,0);
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('go'),80));
+
+const fmt=(v,d,c)=>c?Math.round(v).toLocaleString('en-US'):v.toFixed(d);
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'',c=el.dataset.c;if(reduce||n===0){el.textContent=fmt(n,d,c)+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1800),e=1-(1-k)**3;el.textContent=fmt(n*e,d,c)+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+
+// try it
+const icons={mail:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 9l5.5-4.5"/></svg>',
+ sms:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>',
+ tag:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 2.5h5l6 6-5 5-6-6z"/><circle cx="5.5" cy="5.5" r="1"/></svg>',
+ clock:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>',
+ pipe:'<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="3" width="3.2" height="10" rx="1"/><rect x="6.4" y="3" width="3.2" height="7" rx="1"/><rect x="10.8" y="3" width="3.2" height="4" rx="1"/></svg>'};
+const flows={
+ cancel:{tag:'consult-canceled',ev:[['tag','','Front desk','Adds the tag consult-canceled'],['mail','auto','Right away','Reschedule email sent automatically'],['sms','auto','Right away','Reschedule text sent automatically'],['clock','wait','Waits 3 days','Checks whether they have joined'],['mail','auto','Day 3, if not joined','Second email and text sent']]},
+ noshow:{tag:'consult-no-show',ev:[['tag','','Front desk','Adds the tag consult-no-show'],['mail','auto','Right away','"We missed you" email sent automatically'],['sms','auto','Right away','"We missed you" text sent automatically'],['clock','wait','Waits 3 days','Checks whether they have joined'],['mail','auto','Day 3, if not joined','Second email and text sent']]},
+ booked:{tag:'consult-booked',ev:[['tag','','Front desk','Adds the tag consult-booked'],['pipe','auto','Right away','Card moves to Consult Booked in the pipeline'],['clock','auto','Right away','A 30-day clock starts to track whether they join'],['clock','wait','Nothing sent to the client','No messages, just tracking in the background']]}
+};
+const evs=$('#evs'),chip=$('#tagChip');let T=[];
+const show=k=>{T.forEach(clearTimeout);T=[];evs.innerHTML='';const f=flows[k];
+ chip.textContent=f.tag;chip.style.animation='none';chip.offsetWidth;chip.style.animation='';
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ f.ev.forEach((e,i)=>T.push(setTimeout(()=>{const d=document.createElement('div');d.className='ev '+e[1];d.innerHTML=`<span class="ic">${icons[e[0]]}</span><div><small>${e[2]}</small><p>${e[3]}</p></div>`;evs.append(d)},reduce?0:300+i*650)))};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+
+// dashboard
+const D=[
+ ['Leads & members',[['New leads','7'],['Active members','730'],['Prospects','3.96K'],['Consults booked','3'],['Leads converted to members','2']]],
+ ['Email & follow-up',[['Deliverability score','100'],['Delivered','100%'],['Open rate','47%'],['Complaint rate','0%']]],
+ ['Google Ads',[['Total clicks','44'],['Leads from ads','14'],['Avg cost per click','$7.78'],['Total spend','$342']]],
+ ['Social media',[['Impressions','3K'],['Likes','95'],['Shares','39'],['Comments','9']]],
+ ['Google Business Profile',[['Profile views','3.19K'],['Searches','2.4K'],['Maps views','794'],['Website visits','86']]],
+ ['Reviews',[['New reviews','3'],['Average rating','5.0'],['Response rate','100%']]],
+ ['Calls',[['Total call time','42m 59s'],['Average call','1m 43s']]],
+ ['Website',[['Visitors','707'],['New visitors','655']]]
+];
+const dash=$('#dash'),dnav=dash.querySelector('nav'),dhead=$('#dhead'),tiles=$('#tiles');let di=0,dT=null,auto=true;
+D.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=d[0].replace('&','&amp;')+'<i></i>';b.onclick=()=>{auto=false;dash.classList.add('paused');showD(i)};dnav.append(b)});
+const anim=el=>{const m=el.textContent.match(/^([^\d]*)([\d.,]+)(.*)$/);if(!m||reduce||/m \d/.test(el.textContent))return;const n=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1100),e=1-(1-k)**3;el.textContent=m[1]+(n*e).toFixed(dec)+m[3];if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const showD=i=>{di=i;clearTimeout(dT);const d=D[i];
+  [...dnav.querySelectorAll('button')].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);if(j===i){const x=b.querySelector('i');x.style.animation='none';x.offsetWidth;x.style.animation=''}});
+  dhead.innerHTML=d[0].replace('&','&amp;')+'<small>Last 7 days</small>';dhead.style.animation='none';dhead.offsetWidth;dhead.style.animation='';
+  tiles.innerHTML=d[1].map((t,k)=>`<div class="tile" style="animation-delay:${k*.07}s"><span>${t[0]}</span><b>${t[1]}</b></div>`).join('');
+  tiles.querySelectorAll('b').forEach(anim);
+  if(auto&&!reduce)dT=setTimeout(()=>showD((i+1)%D.length),4200)};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('seen');
+  if(t.id==='nums')t.querySelectorAll('[data-n]').forEach(count);
+  if(t.id==='board')show('cancel');
+  if(t.id==='dash')showD(0);
+  if(t.id==='pipe')t.querySelectorAll('i[data-v]').forEach((b,i)=>{b.style.transitionDelay=(i*.12)+'s';b.style.width=(b.dataset.v/42*100)+'%'});
+  if(t.id==='mail')t.querySelectorAll('.rv').forEach(c=>{c.style.strokeDashoffset=264*(1-Math.max(+c.dataset.p,1.5)/100)});
+  io.unobserve(t)}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const steps=[...document.querySelectorAll('.step')],box=$('#steps'),fill=$('#fill');
+let last=0;const hd=$('#hd'),bar=$('#bar');
+const onScroll=()=>{const y=scrollY,mid=innerHeight*.6;
+  steps.forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<mid));
+  const r=box.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(r.height-16,mid-r.top))+'px';
+  hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>last&&y>300);last=y;
+  bar.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</Base>

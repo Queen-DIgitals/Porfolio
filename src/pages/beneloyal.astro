@@ -1,0 +1,371 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+<Base title={"Case study: BeneLoyal \u00b7 Health insurance | Olanrewaju Oluwasewamipe Queen"} description={"How one GoHighLevel snapshot system now runs 50+ health insurance agency accounts, with Voice AI and a plan-level drug coverage lookup."}>
+<style is:global>
+:root{color-scheme:light;--teal:#0F4C4A;--deep:#0A3533;--ivory:#F7F4EE;--sand:#EFE9DF;--ink:#1E2A29;--mute:#4A5654;--line:#D9D2C5;--brass:#C9A45C;--acc:#7A2335;--acc-soft:#E9B3BE}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em;margin:0;color:var(--teal)}
+a{color:inherit}p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:600 16px Manrope,sans-serif;transition:transform .25s,box-shadow .3s}
+.btn.acc{background:var(--acc);color:#fff}
+.btn:hover{box-shadow:0 10px 30px -10px rgba(122,35,53,.7)}
+.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(4px)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.kick{font-weight:600;color:var(--acc);font-size:15px;margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.reveal.seen{opacity:1;transform:none}
+
+/* nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:transform .4s,background .4s,box-shadow .4s}
+header.solid{background:rgba(247,244,238,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header.hide{transform:translateY(-100%)}
+header:not(.solid) .logo b,header:not(.solid) .links>a:not(.btn),header:not(.solid) .back{color:var(--ivory)}
+header:not(.solid) .logo small{color:rgba(247,244,238,.7)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.mono{width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--brass);display:grid;place-items:center;font:600 16px Fraunces,serif;border:1px solid rgba(201,164,92,.5)}
+.logo b{font:600 17px Fraunces,serif;color:var(--teal);display:block;line-height:1.2;transition:color .4s}
+.logo small{font-size:12px;color:var(--mute)}
+.links{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
+.links>a:not(.btn){text-decoration:none;color:var(--ink);padding:10px 0;position:relative;transition:color .4s}
+.links>a:not(.btn)::after{content:"";position:absolute;left:0;bottom:4px;height:2px;width:100%;background:var(--acc-soft);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links>a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:820px){.links>a:not(.btn){display:none}.logo small{display:none}.logo b{font-size:14px;max-width:150px}.links .btn{padding:0 16px;font-size:14px;min-height:44px}}
+
+/* hero */
+.hero{background:radial-gradient(80% 70% at 90% 10%,#1a6762 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,color-mix(in srgb,var(--acc) 35%,transparent),transparent 65%),linear-gradient(160deg,#0d4442,#062422 60%,#0b2c36);color:var(--ivory);padding:150px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,224,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,224,180,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero .wrap{position:relative;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-text{flex:999 1 540px;display:flex;flex-direction:column;gap:24px}
+.crumb{font-size:14px;color:rgba(247,244,238,.7)}
+.crumb a{text-decoration:none;color:var(--brass)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc-soft);border:1px solid rgba(233,179,190,.45);padding:7px 14px;border-radius:99px}
+.hero h1{color:var(--ivory);font-size:clamp(40px,5.6vw,80px);line-height:1.02}
+.hero h1 em{font-style:italic;color:var(--acc-soft)}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em .1em 0;margin-right:-.1em}
+.hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.go .hero h1 .w>span{transform:none}
+.hero .sub{font-size:19px;color:rgba(247,244,238,.82);max-width:56ch}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.go .fade{opacity:1;transform:none}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding-top:26px;border-top:1px solid rgba(247,244,238,.18);margin-top:8px}
+.meta span{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:4px;font-weight:700}
+.meta b{font-weight:500;font-size:15px;color:var(--ivory)}
+.diagram{flex:1 1 380px;max-width:500px;margin:0 auto;aspect-ratio:1/1;position:relative}
+.diagram svg{width:100%;height:100%}
+.diagram .ln{stroke:rgba(201,164,92,.38);stroke-width:1.2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 2s}
+.go .diagram .ln{stroke-dashoffset:0}
+.diagram .hub{fill:var(--acc)}
+.diagram .node{fill:var(--teal);stroke:var(--brass);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.go .diagram .node{transform:scale(1)}
+.diagram text{fill:var(--ivory);font:600 13px Manrope,sans-serif}
+.pulse-dot{fill:var(--acc-soft)}
+
+/* stats band */
+.band{background:var(--deep);color:var(--ivory);padding:0 0 70px}
+.band .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid rgba(247,244,238,.14)}
+.band .grid>div{padding:34px 24px 0;border-left:1px solid rgba(247,244,238,.14)}
+.band .grid>div:first-child{border-left:0;padding-left:0}
+.band b{display:block;font:500 clamp(40px,4.6vw,62px)/1 Fraunces,serif}
+.band span{display:block;font-size:14px;color:rgba(247,244,238,.7);margin-top:10px}
+@media(max-width:700px){.band .grid>div{border-left:0;padding-left:0}}
+
+/* sections */
+.sec{padding:120px 0}
+.split{display:flex;flex-wrap:wrap;gap:60px}
+.split>.l{flex:1 1 300px}
+.split>.r{flex:2 1 520px;display:flex;flex-direction:column;gap:22px}
+.sec h2{font-size:clamp(32px,4vw,52px);line-height:1.08}
+.big{font:400 clamp(22px,2.4vw,30px)/1.4 Fraunces,serif;color:var(--teal)}
+.muted{color:var(--mute)}
+.needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+.needs div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.needs i{font:500 italic 30px/1 Fraunces,serif;color:var(--acc);display:block;margin-bottom:10px}
+.needs p{font-size:15px;color:var(--mute)}
+
+/* build steps */
+#build{background:var(--sand)}
+.steps{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:44px}
+.steps::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.steps .fill{position:absolute;left:13px;top:8px;width:2px;height:0;background:var(--acc);transition:height .2s linear}
+.step{position:relative;background:#fff;border-radius:20px;padding:30px;border:1px solid var(--line);opacity:.35;transform:translateX(16px);transition:opacity .7s,transform .7s,border-color .7s,box-shadow .7s}
+.step.on{opacity:1;transform:none;border-color:color-mix(in srgb,var(--acc) 35%,var(--line));box-shadow:0 26px 50px -34px rgba(10,53,51,.55)}
+.step::before{content:attr(data-n);position:absolute;left:-44px;top:28px;width:28px;height:28px;border-radius:50%;background:var(--sand);border:2px solid var(--line);display:grid;place-items:center;font:700 12px Manrope,sans-serif;color:var(--mute);transition:.5s}
+.step.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+.step h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:10px}
+.step p{color:var(--mute)}
+.step .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.step .tg span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--sand);color:var(--teal)}
+.sticky{position:sticky;top:110px;align-self:flex-start}
+
+/* chat demo */
+#demo{background:var(--deep);color:var(--ivory)}
+#demo h2{color:var(--ivory)}
+#demo .muted{color:rgba(247,244,238,.78)}
+.phone{flex:1 1 360px;max-width:420px;margin:0 auto;background:#fff;color:var(--ink);border-radius:30px;padding:20px;box-shadow:0 50px 90px -40px #000;display:flex;flex-direction:column;gap:12px;min-height:470px}
+.ph-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--sand);font-weight:700;font-size:15px}
+.ph-h .mono{width:36px;height:36px;font-size:13px}
+.ph-h small{display:block;font-weight:500;font-size:12px;color:#2f7d5b}
+.m{font-size:15px;line-height:1.45;padding:10px 14px;border-radius:16px;max-width:86%;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.m.a{background:var(--sand);border-bottom-left-radius:5px}
+.m.u{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.m.a b{color:var(--acc)}
+.m small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.typing{display:flex;gap:5px;padding:13px 14px;background:var(--sand);border-radius:16px;width:fit-content;animation:pop .3s}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.flowline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.flowline span{border:1px solid rgba(247,244,238,.25);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.flowline i{color:var(--acc-soft);font-style:normal}
+.replay{align-self:flex-start;background:none;border:1px solid rgba(247,244,238,.35);color:var(--ivory);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Manrope,sans-serif;cursor:pointer}
+
+/* comparison */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 13px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:var(--sand)}
+.cmp thead th.me{color:#fff;background:var(--acc)}
+.cmp td:first-child{font-weight:700;color:var(--teal);width:22%}
+.cmp td.me{background:color-mix(in srgb,var(--acc-soft) 18%,#fff);color:var(--ink);font-weight:500}
+.cmp tbody tr{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.seen .cmp tbody tr{opacity:1;transform:none}
+.tbl{overflow-x:auto;border-radius:20px}
+.verdict{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:28px}
+.verdict div{flex:1 1 260px;border-radius:20px;padding:26px;background:#fff;border:1px solid var(--line)}
+.verdict div.me{background:var(--teal);color:var(--ivory);border-color:var(--teal)}
+.verdict small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.verdict b{display:block;font:500 clamp(26px,2.8vw,36px)/1.1 Fraunces,serif}
+.verdict p{font-size:14px;margin-top:8px;opacity:.85}
+
+/* outcome */
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.outs div{border-top:2px solid var(--acc);padding-top:20px}
+.outs h3{font-size:22px;margin-bottom:8px}
+.outs p{color:var(--mute);font-size:15px}
+.note{margin-top:60px;display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px}
+.note .mono{flex:none;width:52px;height:52px;font-size:18px}
+.note p{font:400 clamp(19px,1.9vw,23px)/1.45 Fraunces,serif;color:var(--teal)}
+.note small{display:block;margin-top:10px;font:500 14px Manrope,sans-serif;color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stack span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;background:#fff}
+
+/* next */
+.next{display:block;text-decoration:none;background:var(--sand);border-radius:26px;padding:48px;position:relative;overflow:hidden;transition:background .5s}
+.next:hover{background:var(--teal)}
+.next small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);transition:color .5s}
+.next b{display:block;font:500 clamp(30px,4.4vw,58px)/1.05 Fraunces,serif;color:var(--teal);margin-top:12px;transition:color .5s}
+.next span{display:block;margin-top:14px;color:var(--mute);transition:color .5s}
+.next:hover small{color:var(--acc-soft)}.next:hover b,.next:hover span{color:var(--ivory)}
+.next .arr{position:absolute;right:44px;bottom:40px;width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;transition:transform .5s}
+.next:hover .arr{transform:rotate(-45deg) scale(1.08)}
+@media(max-width:700px){.next{padding:32px 28px 110px}.next .arr{left:28px;right:auto;bottom:28px}}
+
+/* closing */
+#book{background:var(--teal);color:var(--ivory);padding:120px 0 60px;text-align:center}
+#book h2{color:var(--ivory);font-size:clamp(36px,5.4vw,72px);line-height:1.04;max-width:15ch;margin:0 auto 32px}
+#book h2 em{color:var(--acc-soft)}
+#book .btn{font-size:18px;min-height:60px;padding:0 36px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:100px;padding-top:28px;border-top:1px solid rgba(247,244,238,.2);font-size:14px;color:rgba(247,244,238,.75)}
+footer a{color:var(--brass);text-decoration:none;font-weight:600}
+
+@media(max-width:860px){.sticky{position:static}}
+@media(max-width:700px){.cmp thead{display:none}.cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:auto!important}.cmp tr{border-bottom:1px solid var(--line);padding:16px 20px}.cmp tr:last-child{border-bottom:0}.cmp td{border:0!important;padding:4px 0}.cmp td:not(:first-child)::before{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.cmp td:nth-child(2)::before{content:"Free checker"}.cmp td.me{background:none;margin-top:6px}.cmp td.me::before{content:"The lookup I built";color:var(--acc)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}.step{opacity:1;transform:none}}
+</style>
+<div id="bar"></div>
+<Header />
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="crumb fade"><a href="/work/">Work</a> / BeneLoyal</p>
+      <span class="pill fade">Health insurance industry · Case study</span>
+      <h1 id="h1">50+ health insurance agencies, <em>one system.</em></h1>
+      <p class="sub fade" style="transition-delay:.7s">BeneLoyal is a health benefits business with a network of agencies. I built the GoHighLevel system they all run on, the AI agents that answer calls and book appointments, and an assistant that tells members whether their drug is covered on their own plan.</p>
+      <div class="meta fade" style="transition-delay:.9s">
+        <div><span>Client</span><b>BeneLoyal</b></div>
+        <div><span>Industry</span><b>Health insurance &amp; benefits</b></div>
+        <div><span>My role</span><b>GoHighLevel architect &amp; AI build</b></div>
+        <div><span>Services</span><b>CRM · AI agents · Data</b></div>
+      </div>
+    </div>
+    <div class="diagram"><svg id="dia" viewBox="0 0 500 500" role="img" aria-label="Three master accounts feed one snapshot, which is loaded into more than fifty agency accounts"></svg></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap"><div class="grid reveal" id="nums">
+    <div><b data-n="3">0</b><span>master accounts, turned into snapshots</span></div>
+    <div><b data-n="50" data-s="+">0</b><span>agency sub-accounts, each with its own dashboard</span></div>
+    <div><b data-n="2.4" data-d="1" data-s="M+">0</b><span>formulary rows organised in Supabase</span></div>
+    <div><b data-n="20">0</b><span>states of plan data covered</span></div>
+    <div><b data-n="24" data-s="/7">0</b><span>calls answered and bookings made by AI</span></div>
+  </div></div>
+</section>
+
+<section class="sec" id="challenge">
+  <div class="wrap split">
+    <div class="l reveal"><p class="kick">The challenge</p><h2>The same system, fifty times over</h2></div>
+    <div class="r reveal">
+      <p class="big">Every agency in the network needed the same pipelines, calendars, automations and reporting. Members needed quick answers, including after hours. And the question they ask most, “is my medication covered?”, depends on their exact plan.</p>
+      <div class="needs">
+        <div><i>Scale</i><p>Building 50+ accounts one by one would be slow, and they would drift apart over time.</p></div>
+        <div><i>Availability</i><p>Calls and booking requests come in outside office hours and still need answering.</p></div>
+        <div><i>Accuracy</i><p>Drug coverage changes from plan to plan, so a general answer can be the wrong answer.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="build">
+  <div class="wrap split">
+    <div class="l"><div class="sticky reveal"><p class="kick">What I built</p><h2>From three accounts to a whole network</h2><p class="muted" style="margin-top:18px">Five pieces that work together, all inside one GoHighLevel setup.</p></div></div>
+    <div class="r"><div class="steps" id="steps"><span class="fill" id="fill"></span>
+      <div class="step" data-n="1"><h3>Three master accounts</h3><p>I designed and built three master sub-accounts with the pipelines, calendars, workflows and settings every agency would need, then turned each into a snapshot.</p><div class="tg"><span>GoHighLevel</span><span>Snapshots</span><span>Pipelines</span></div></div>
+      <div class="step" data-n="2"><h3>Rolled out to 50+ agencies</h3><p>The snapshots were loaded into more than fifty sub-accounts. Every agency starts from the same tested setup and gets its own custom dashboard.</p><div class="tg"><span>Sub-accounts</span><span>Custom dashboards</span></div></div>
+      <div class="step" data-n="3"><h3>Voice AI that answers and books</h3><p>I built Voice AI agents for appointment booking and after-hours calls, with the workflows behind them, so a call at 9 pm still ends with a booked appointment.</p><div class="tg"><span>Voice AI</span><span>Workflows</span><span>Calendars</span></div></div>
+      <div class="step" data-n="4"><h3>Plan-level drug coverage data</h3><p>I built a formulary lookup from the carriers' own machine-readable formulary files: more than 2.4 million rows across 20 states and thousands of plans from UnitedHealthcare, Ambetter, Elevance and Providence. It is stored in Supabase and matched to each member's plan by its plan ID.</p><div class="tg"><span>Supabase</span><span>CMS formulary files</span><span>Data modelling</span></div></div>
+      <div class="step" data-n="5"><h3>An assistant members can ask</h3><p>I connected Conversation AI to that data, so a member can ask in chat or by text whether a drug is covered on their plan and get an answer for their plan, not a general one.</p><div class="tg"><span>Conversation AI</span><span>Chat &amp; SMS</span><span>Integrations</span></div></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="demo">
+  <div class="wrap split" style="align-items:center">
+    <div class="l reveal" style="display:flex;flex-direction:column;gap:20px">
+      <p class="kick" style="color:var(--acc-soft);margin:0">See it work</p>
+      <h2>“Is my medication covered?”</h2>
+      <p class="muted">This is the conversation the system was built for. The assistant finds the member's plan, looks the drug up in that plan's formulary and answers in seconds.</p>
+      <div class="flowline" aria-label="How the answer is found"><span>Member asks</span><i>→</i><span>Plan matched</span><i>→</i><span>Formulary lookup</span><i>→</i><span>Answer</span></div>
+      <button class="replay" id="replay">Replay the conversation</button>
+    </div>
+    <div class="phone reveal" id="phone" aria-live="polite">
+      <div class="ph-h"><span class="mono">BL</span><span>Member assistant<small>● Online</small></span></div>
+      <div id="chat" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="test">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px">
+      <div class="l reveal"><p class="kick">Put to the test</p><h2>Checked against a popular free tool</h2></div>
+      <div class="r reveal"><p class="big">I tested the lookup against a widely used free formulary checker, using the same drug and carrier: Ozempic on UnitedHealthcare.</p><p class="muted">The two tools gave different answers. The checker can only pick an insurer from a list, so it cannot know which plan a member is on. The lookup I built knows the exact plan.</p></div>
+    </div>
+    <div class="verdict reveal">
+      <div><small>Free formulary checker</small><b>Tier 5 Specialty</b><p>Insurer picked from a dropdown. No way to choose the member's actual plan.</p></div>
+      <div class="me"><small>The lookup I built</small><b>Preferred brand</b><p>Matched to the member's 2026 plan by plan ID, across all 6 Ozempic entries.</p></div>
+    </div>
+    <div class="tbl reveal"><table class="cmp">
+      <thead><tr><th></th><th>Free formulary checker</th><th class="me">The lookup I built</th></tr></thead>
+      <tbody>
+        <tr><td>Choosing the plan</td><td>An insurer name from a list of about 30</td><td class="me">The member's exact plan ID and plan year</td></tr>
+        <tr><td>Plans covered</td><td>“30 or more” major plans</td><td class="me">Thousands of individual plans</td></tr>
+        <tr><td>Drugs covered</td><td>“100+ medications”</td><td class="me">Every drug in each plan's formulary</td></tr>
+        <tr><td>Data source</td><td>Compiled from public documents, not updated in real time</td><td class="me">The carriers' own machine-readable files</td></tr>
+        <tr><td>Works in chat and SMS</td><td>Web widget only</td><td class="me">Yes, connected to the GoHighLevel assistant</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px"><div class="l reveal"><p class="kick">The outcome</p><h2>What BeneLoyal has now</h2></div></div>
+    <div class="outs reveal">
+      <div><h3>One setup, every agency</h3><p>50+ agencies run on the same tested system, and an update to a snapshot can reach all of them.</p></div>
+      <div><h3>No missed calls</h3><p>Voice AI answers after hours and books appointments straight into the calendar.</p></div>
+      <div><h3>Answers members can trust</h3><p>Coverage answers come from the member's own plan, not a general list.</p></div>
+      <div><h3>Ready for what's next</h3><p>The plan-level data supports BeneLoyal's next goal: comparing a member's medications across the plans on offer.</p></div>
+    </div>
+    <div class="note reveal"><span class="mono">OQ</span><div><p>“This project used almost everything I do: snapshots, dashboards, Voice AI, Conversation AI, workflows and data. It's my favourite because the result helps people get clear answers about their health cover.”</p><small>Queen · also a Registered Nurse, so medication questions are familiar ground</small></div></div>
+    <div class="stack reveal"><span>GoHighLevel</span><span>Snapshots</span><span>Custom dashboards</span><span>Voice AI</span><span>Conversation AI</span><span>Workflows</span><span>Supabase</span><span>CMS formulary data</span></div>
+  </div>
+</section>
+
+<section style="padding:0 0 120px">
+  <div class="wrap reveal">
+    <a class="next" href="/asf/"><small>Next case study · Fitness industry</small><b>A fitness business that runs itself</b><span>ASF · 67 workflows running with zero errors</span><span class="arr"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2 class="reveal">Need a system that scales like this <em>one?</em></h2>
+    <p class="reveal" style="max-width:48ch;margin:0 auto 40px;color:rgba(247,244,238,.82)">A 30-minute call. You'll leave with a clear plan, whether we work together or not.</p>
+    <a class="btn acc reveal" href="#book">Book a call <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <footer><span>© 2026 Olanrewaju Oluwasewamipe Queen</span><a href="/">Back to the homepage</a></footer>
+  </div>
+</section>
+</main>
+<script is:inline>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// headline words
+const h1=$('#h1');
+const wrapWords=(node,start)=>{let i=start;for(const n of [...node.childNodes]){if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.transitionDelay=(0.06*i++ +0.15)+'s';w.append(s);f.append(w)});n.replaceWith(f)}else{i=wrapWords(n,i)}}return i};
+wrapWords(h1,0);
+
+// diagram
+const dia=$('#dia');let html='';const masters=[[90,120],[90,250],[90,380]];
+const subs=[];for(let i=0;i<11;i++){const a=-1.25+i*(2.5/10);subs.push([250+190*Math.cos(a),250+190*Math.sin(a)])}
+masters.forEach(m=>html+=`<path class="ln" id="m${m[1]}" d="M${m[0]} ${m[1]} C 170 ${m[1]}, 170 250, 250 250"/>`);
+subs.forEach((s,i)=>html+=`<path class="ln" id="s${i}" d="M250 250 L ${s[0]} ${s[1]}" style="transition-delay:${.8+i*.07}s"/>`);
+masters.forEach((m,i)=>html+=`<circle class="node" cx="${m[0]}" cy="${m[1]}" r="26" style="transition-delay:${.3+i*.12}s"/><text x="${m[0]}" y="${m[1]+5}" text-anchor="middle">M${i+1}</text>`);
+subs.forEach((s,i)=>html+=`<circle class="node" cx="${s[0]}" cy="${s[1]}" r="12" style="transition-delay:${1.2+i*.07}s"/>`);
+html+=`<circle class="hub" cx="250" cy="250" r="40"/><text x="250" y="246" text-anchor="middle">Snap</text><text x="250" y="262" text-anchor="middle">shot</text>`;
+html+=`<text x="90" y="440" text-anchor="middle" style="opacity:.75">3 masters</text><text x="440" y="485" text-anchor="middle" style="opacity:.75">50+ agencies</text>`;
+subs.forEach((s,i)=>html+=`<circle class="pulse-dot" r="4"><animateMotion dur="2.6s" begin="${i*0.25}s" repeatCount="indefinite"><mpath href="#s${i}"/></animateMotion></circle>`);
+masters.forEach((m,i)=>html+=`<circle class="pulse-dot" r="4"><animateMotion dur="2.2s" begin="${i*0.5}s" repeatCount="indefinite"><mpath href="#m${m[1]}"/></animateMotion></circle>`);
+dia.innerHTML=html;
+requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('go'),80));
+
+// counters
+const count=el=>{const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'';if(reduce){el.textContent=n.toFixed(d)+s;return}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1800),e=1-(1-k)**3;el.textContent=(n*e).toFixed(d)+s;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+
+// chat demo
+const chat=$('#chat');let T=[];const later=(ms,f)=>T.push(setTimeout(f,ms));
+const say=(html,who)=>{const m=document.createElement('div');m.className='m '+who;m.innerHTML=html;chat.append(m)};
+const typing=()=>{const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.append(t);return t};
+const script=[
+ ['u','Hi, is Ozempic covered on my plan?',600],
+ ['a','Happy to check. I have you on your <b>2026 UnitedHealthcare plan</b>. Looking that up now…',1300],
+ ['a','Good news: Ozempic is on your plan\'s formulary as a <b>preferred brand</b> drug.<small>Checked against your plan\'s own formulary file</small>',1700],
+ ['u','Great, can I book a call to go over my options?',1200],
+ ['a','Of course. I have <b>Thursday at 10:30 am</b> or <b>Friday at 2:00 pm</b>. Which suits you?',1300]
+];
+const playChat=()=>{T.forEach(clearTimeout);T=[];chat.innerHTML='';let t=300;
+ script.forEach(([who,txt,gap])=>{t+=gap;if(who==='a'){const at=t;later(at,()=>{const ty=typing();later(900,()=>{ty.remove();say(txt,'a')})});t+=900}else{later(t,()=>say(txt,'u'))}})};
+$('#replay').onclick=playChat;
+
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('seen');
+  if(e.target.id==='nums')e.target.querySelectorAll('[data-n]').forEach(count);
+  if(e.target.id==='phone')playChat();
+  if(e.target.classList.contains('tbl'))e.target.querySelectorAll('tbody tr').forEach((r,i)=>r.style.transitionDelay=(i*.12)+'s');
+  io.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// steps light up as you scroll
+const steps=[...document.querySelectorAll('.step')],box=$('#steps'),fill=$('#fill');
+const onScroll=()=>{const y=scrollY,mid=innerHeight*.6;
+  steps.forEach(s=>s.classList.toggle('on',s.getBoundingClientRect().top<mid));
+  const r=box.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(r.height-16,mid-r.top))+'px';
+  hd.classList.toggle('solid',y>40);hd.classList.toggle('hide',y>last&&y>300);last=y;
+  bar.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%'};
+let last=0;const hd=$('#hd'),bar=$('#bar');
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</Base>
